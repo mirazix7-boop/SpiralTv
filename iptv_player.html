@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>IPTV Player</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+<body>
+
+<input type="text" id="search" placeholder="Search channel">
+<ul id="channels"></ul>
+
+<video id="video" controls width="800"></video>
+
+<script>
+const M3U_URL = "YOUR_M3U_URL";
+
+fetch(M3U_URL)
+  .then(r => r.text())
+  .then(data => {
+    const lines = data.split('\n');
+    const channels = [];
+
+    for(let i=0;i<lines.length;i++){
+      if(lines[i].startsWith('#EXTINF')){
+        const name = lines[i].split(',').pop();
+        const stream = lines[i+1];
+        channels.push({name, stream});
+      }
+    }
+
+    const list = document.getElementById('channels');
+
+    channels.forEach(ch => {
+      const li = document.createElement('li');
+      li.textContent = ch.name;
+
+      li.onclick = () => {
+        const video = document.getElementById('video');
+
+        if(Hls.isSupported()){
+          const hls = new Hls();
+          hls.loadSource(ch.stream);
+          hls.attachMedia(video);
+        } else {
+          video.src = ch.stream;
+        }
+      };
+
+      list.appendChild(li);
+    });
+  });
+</script>
+
+</body>
+</html>

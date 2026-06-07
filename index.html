@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SPIRAL TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#07090f;--surface:#0d1117;--card:#111827;--border:#1b2535;
+  --accent:#e63946;--accent2:#ff6b35;--text:#dde4f0;--muted:#4b5e78;--live:#22c55e;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;}
+
+/* HEADER */
+header{
+  height:64px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;background:rgba(7,9,15,.97);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;
+}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:4px;
+  background:linear-gradient(120deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.live-pill{display:flex;align-items:center;gap:6px;
+  background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);
+  color:var(--live);font-size:11px;font-weight:700;letter-spacing:1.2px;
+  padding:5px 12px;border-radius:20px;}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--live);animation:blink 1.3s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* HERO */
+.hero{
+  text-align:center;padding:72px 24px 56px;
+  background:radial-gradient(ellipse 80% 50% at 50% 0%, rgba(230,57,70,.08) 0%, transparent 70%);
+}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,8vw,88px);letter-spacing:6px;
+  background:linear-gradient(135deg,#fff 40%,rgba(255,255,255,.4));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;margin-bottom:16px;}
+.hero p{color:var(--muted);font-size:15px;max-width:420px;margin:0 auto 32px;line-height:1.7;}
+.hero-stats{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;
+  background:linear-gradient(120deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.stat-label{font-size:11px;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;margin-top:2px;}
+
+/* SECTION */
+.section{max-width:1100px;margin:0 auto;padding:0 24px 80px;}
+.section-title{
+  font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;
+  color:var(--muted);margin-bottom:24px;display:flex;align-items:center;gap:12px;
+}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* CATEGORY GRID */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
+.cat-card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:28px 24px;cursor:pointer;text-decoration:none;color:inherit;
+  transition:transform .2s, border-color .2s, box-shadow .2s;
+  display:block;position:relative;overflow:hidden;
+}
+.cat-card::before{
+  content:'';position:absolute;inset:0;
+  background:var(--glow-color,transparent);opacity:0;
+  transition:opacity .3s;border-radius:16px;
+}
+.cat-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.4);}
+.cat-card:hover::before{opacity:1;}
+.cat-card:hover{border-color:var(--accent-color);}
+.cat-icon{font-size:36px;margin-bottom:14px;display:block;}
+.cat-name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;margin-bottom:6px;}
+.cat-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+.cat-count{
+  position:absolute;top:16px;right:16px;
+  font-size:11px;font-weight:700;padding:3px 9px;border-radius:12px;
+  letter-spacing:.5px;
+}
+.cat-arrow{margin-top:18px;font-size:12px;opacity:.5;transition:opacity .2s, transform .2s;}
+.cat-card:hover .cat-arrow{opacity:1;transform:translateX(4px);}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:24px 32px;text-align:center;
+  color:var(--muted);font-size:12px;letter-spacing:.5px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SPIRAL TV</div>
+  <div class="live-pill"><span class="live-dot"></span>LIVE NOW</div>
+</header>
+
+<div class="hero">
+  <h1>SPIRAL TV</h1>
+  <p>বাংলাদেশ ও বিশ্বের সেরা লাইভ চ্যানেলগুলো এক জায়গায়। ক্যাটাগরি বেছে নিন।</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num" id="totalCount">—</div><div class="stat-label">মোট চ্যানেল</div></div>
+    <div class="stat"><div class="stat-num">6</div><div class="stat-label">ক্যাটাগরি</div></div>
+    <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">লাইভ</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">ক্যাটাগরি</div>
+  <div class="cat-grid" id="catGrid">
+    <!-- injected by JS -->
+  </div>
+</div>
+
+<footer>© 2025 SPIRAL TV — সকল চ্যানেল লাইভ স্ট্রিম</footer>
+
+<script>
+const M3U_URL = "https://raw.githubusercontent.com/olkite/olkitetv/refs/heads/main/olkitetv.m3u";
+
+const CATEGORIES = [
+  {id:"bangladeshi",label:"বাংলাদেশী চ্যানেল",icon:"🇧🇩",desc:"দেশের সেরা জেনারেল, নিউজ ও বিনোদন চ্যানেল",color:"#22c55e",keywords:["ananda","bangla tv","channel 9","duronto","boishakhi","desh tv","rtv","atn bangla","bangla vision","gazi","channel i","asian tv","ntv","global tv","mohona","maasranga","nexus","sa tv","etv","bijoy","my tv","deepto"]},
+  {id:"sports",label:"স্পোর্টস",icon:"⚽",desc:"ক্রিকেট, ফুটবল, টেনিস ও সব ধরনের খেলাধুলা",color:"#f59e0b",keywords:["sport","sports","cricket","golf","espn","fox sports","tsn","nfl","willow","dd sport","ktv sport","bleav","speed sport","bahrain sport","fighter","ufc","star select","real madrid","premier league","t sports","a sports","p tv sport","t-sports","psl","ipl","bein","wof","oman sport","marquee","sportsgrid","sports grid","sports legends","flash guys","sports range","thunder","fighters","crazy"]},
+  {id:"news",label:"নিউজ",icon:"📰",desc:"দেশ-বিদেশের সর্বশেষ সংবাদ ও আলোচনা",color:"#3b82f6",keywords:["bloomberg","news","talk sport"]},
+  {id:"entertainment",label:"বিনোদন",icon:"🎬",desc:"নাটক, সিনেমা, মিউজিক ও বিনোদনমূলক অনুষ্ঠান",color:"#a855f7",keywords:["zee","star","sony","colors","sun tv","b4u","zing","discovery","history","animal","tlc","travel","lifestyle","fashion","comedy","music","drama","serial","movies","cinema","film","cine","prime"]},
+  {id:"islamic",label:"ইসলামিক",icon:"☪️",desc:"ইসলামিক অনুষ্ঠান, কুরআন তিলাওয়াত ও দাওয়াহ",color:"#10b981",keywords:["islamic","quran","peace","dawah","iqra","muslim","islam","huda"]},
+  {id:"other",label:"অন্যান্য",icon:"📡",desc:"বিভিন্ন ধরনের আন্তর্জাতিক চ্যানেল",color:"#6366f1",keywords:[]}
+];
+
+function assignCategory(name) {
+  const n = name.toLowerCase();
+  for (const cat of CATEGORIES) {
+    if (cat.id === "other") continue;
+    if (cat.keywords.some(k => n.includes(k))) return cat.id;
+  }
+  return "other";
+}
+
+function parseM3U(text) {
+  const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
+  const result = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].startsWith("#EXTINF")) {
+      const url = lines[i+1] && !lines[i+1].startsWith("#") ? lines[i+1] : null;
+      if (!url) continue;
+      const logoMatch = lines[i].match(/tvg-logo="([^"]*)"/);
+      const nameMatch = lines[i].match(/,(.+)$/);
+      const name = nameMatch ? nameMatch[1].trim() : "Unknown";
+      result.push({ name, logo: logoMatch ? logoMatch[1] : "", url, cat: assignCategory(name) });
+    }
+  }
+  return result;
+}
+
+async function init() {
+  const res = await fetch(M3U_URL);
+  const text = await res.text();
+  const channels = parseM3U(text);
+  document.getElementById("totalCount").textContent = channels.length;
+
+  const counts = {};
+  channels.forEach(ch => counts[ch.cat] = (counts[ch.cat]||0)+1);
+
+  const grid = document.getElementById("catGrid");
+  grid.innerHTML = CATEGORIES.map(cat => {
+    const cnt = counts[cat.id] || 0;
+    if (!cnt) return "";
+    const glowRgb = hexToRgba(cat.color, 0.06);
+    return `
+      <a class="cat-card" href="category.html?cat=${cat.id}"
+         style="--accent-color:${cat.color};--glow-color:${glowRgb}">
+        <div class="cat-count" style="background:${hexToRgba(cat.color,.15)};color:${cat.color};border:1px solid ${hexToRgba(cat.color,.3)}">${cnt} টি</div>
+        <span class="cat-icon">${cat.icon}</span>
+        <div class="cat-name" style="color:${cat.color}">${cat.label}</div>
+        <div class="cat-desc">${cat.desc}</div>
+        <div class="cat-arrow" style="color:${cat.color}">দেখুন →</div>
+      </a>`;
+  }).join("");
+}
+
+function hexToRgba(hex, alpha) {
+  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+init().catch(console.error);
+</script>
+</body>
+</html>
